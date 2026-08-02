@@ -1,396 +1,376 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Divanshu | Portfolio</title>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Divanshu | Mathematics and Artificial Intelligence</title>
     
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Roboto Mono for the technical/blueprint aesthetic -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind Configuration & Custom CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        mono: ['"Roboto Mono"', 'monospace'],
-                    },
-                    colors: {
-                        slate: {
-                            950: '#0a0f16', // Deep matte black/slate
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Roboto Mono', monospace;
-            background-color: #0a0f16;
-            color: #cbd5e1; /* slate-300 */
-            overflow-x: hidden;
-        }
-
-        /* Blueprint Grid Background */
-        .blueprint-grid {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-        }
-
-        /* Soft Mouse Flare */
-        #flare {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, transparent 60%);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 10;
-            transition: opacity 0.3s ease;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0a0f16; }
-        ::-webkit-scrollbar-thumb { background: #334155; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
-
-        .nav-link.active {
-            color: #f8fafc;
-            border-left: 2px solid #f8fafc;
-            padding-left: 0.875rem;
-        }
-    </style>
-</head>
-<body class="blueprint-grid antialiased min-h-screen flex">
-
-    <!-- Ambient Mouse Flare -->
-    <div id="flare"></div>
-
-    <!-- Knowledge Web Canvas (Background) -->
-    <canvas id="knowledge-web" class="fixed inset-0 pointer-events-none z-0"></canvas>
-
-    <!-- Sidebar Navigation -->
-    <nav class="fixed left-0 top-0 h-screen w-64 border-r border-slate-800 bg-[#0a0f16]/90 backdrop-blur-sm z-30 flex flex-col justify-between p-8">
-        <div>
-            <div class="mb-12">
-                <h1 class="text-2xl font-bold text-white tracking-wider">DIVANSHU.</h1>
-                <p class="text-xs text-slate-500 mt-2 uppercase tracking-widest">Sys_Status: Online</p>
-            </div>
-            <ul class="space-y-6 text-sm tracking-wide" id="nav-menu">
-                <li><a href="#home" class="nav-link active text-slate-400 hover:text-white transition-all duration-300 block pl-4 border-l-2 border-transparent">01. Home</a></li>
-                <li><a href="#academics" class="nav-link text-slate-400 hover:text-white transition-all duration-300 block pl-4 border-l-2 border-transparent">02. Academics</a></li>
-                <li><a href="#research" class="nav-link text-slate-400 hover:text-white transition-all duration-300 block pl-4 border-l-2 border-transparent">03. Research</a></li>
-                <li><a href="#projects" class="nav-link text-slate-400 hover:text-white transition-all duration-300 block pl-4 border-l-2 border-transparent">04. Projects</a></li>
-                <li><a href="#social" class="nav-link text-slate-400 hover:text-white transition-all duration-300 block pl-4 border-l-2 border-transparent">05. Leadership</a></li>
-            </ul>
-        </div>
-        <div class="text-xs text-slate-600">
-            &copy; 2026 // Architecture Draft
-        </div>
-    </nav>
-
-    <!-- Main Content Area -->
-    <main class="ml-64 relative z-20 flex-1 p-12 lg:p-24 min-h-screen">
-        
-        <!-- PAGE 1: HOME -->
-        <section id="home" class="page-section flex flex-col justify-center min-h-[80vh] animate-fade-in">
-            <h1 class="text-4xl lg:text-6xl font-bold text-white leading-tight max-w-4xl">
-                Divanshu.<br>
-                <span class="text-slate-400">Bridging theoretical mathematics and artificial intelligence.</span>
-            </h1>
-            <div class="mt-8 h-[1px] w-24 bg-slate-700"></div>
-            <p class="mt-8 text-lg text-slate-300 max-w-2xl leading-relaxed">
-                Pursuing a BS-MS dual degree with a major in Mathematics at IISER Mohali, concurrently with a BS Honors in Artificial Intelligence and Data Science from IIT Guwahati. My work exists at the intersection of rigorous, proof-based mathematics and the computational frameworks driving modern AI.
-            </p>
-        </section>
-
-        <!-- PAGE 2: ACADEMICS -->
-        <section id="academics" class="page-section hidden">
-            <h2 class="text-2xl font-bold text-white mb-12 uppercase tracking-widest border-b border-slate-800 pb-4">Academic Architecture</h2>
-            
-            <div class="relative border-l border-slate-800 ml-4 space-y-12 pb-12">
-                <!-- IISER -->
-                <div class="relative pl-8">
-                    <div class="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-slate-300 shadow-[0_0_10px_rgba(255,255,255,0.5)]"></div>
-                    <h3 class="text-xl font-bold text-white">IISER Mohali <span class="text-sm font-normal text-slate-500 ml-2">BS-MS Dual Degree</span></h3>
-                    <p class="text-sm text-slate-400 mt-1 mb-3">Major: Mathematics</p>
-                    <p class="text-slate-300 leading-relaxed max-w-2xl">
-                        Core focus on building a robust theoretical foundation in linear algebra, multivariable calculus, probability, and statistics.
-                    </p>
-                </div>
-                
-                <!-- IIT G -->
-                <div class="relative pl-8">
-                    <div class="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-slate-500"></div>
-                    <h3 class="text-xl font-bold text-white">IIT Guwahati <span class="text-sm font-normal text-slate-500 ml-2">BS Honors</span></h3>
-                    <p class="text-sm text-slate-400 mt-1 mb-3">Artificial Intelligence and Data Science</p>
-                    <p class="text-slate-300 leading-relaxed max-w-2xl">
-                        Applying quantitative theories to machine learning algorithms, data structures, and computational models.
-                    </p>
-                </div>
-            </div>
-
-            <div class="mt-16 p-6 border border-slate-800 bg-[#0f151e] max-w-2xl flex items-center justify-between">
-                <div class="flex space-x-6 text-sm">
-                    <!-- Updated Contact Links -->
-                    <a href="mailto:ms25237@iisermohali.ac.in" class="hover:text-white transition-colors">[ Email ]</a>
-                    <a href="https://www.linkedin.com/in/divanshusharmaiiser" target="_blank" class="hover:text-white transition-colors">[ LinkedIn ]</a>
-                    <a href="https://github.com/divanshusharma999" target="_blank" class="hover:text-white transition-colors">[ GitHub ]</a>
-                </div>
-                
-                <!-- LINKED CV DOWNLOAD -->
-                <a href="Divanshu_Updated_Resume.pdf" download="Divanshu_Updated_Resume.pdf" class="px-4 py-2 bg-white text-black text-sm font-bold hover:bg-slate-300 transition-colors inline-block">
-                    DOWNLOAD_CV.pdf
-                </a>
-            </div>
-        </section>
-
-        <!-- PAGE 3: RESEARCH & FOUNDATIONS -->
-        <section id="research" class="page-section hidden">
-            <h2 class="text-2xl font-bold text-white mb-12 uppercase tracking-widest border-b border-slate-800 pb-4">Research & Foundations</h2>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-                <!-- Internship -->
-                <div class="p-8 border border-slate-800 bg-[#0f151e] hover:border-slate-600 transition-colors">
-                    <div class="text-xs text-slate-500 mb-2 uppercase tracking-widest">May 2026 – Present</div>
-                    <h3 class="text-xl font-bold text-white">Summer Research Intern in Pure Mathematics</h3>
-                    <p class="text-sm text-slate-400 mb-4">IISER Mohali | Advised by Prof. Sudesh Kaur Khanduja</p>
-                    <p class="text-sm leading-relaxed mb-6">
-                        Independent research and guided study in Number Theory, emphasizing rigorous mathematical problem-solving, advanced proof techniques, and structural theoretical analysis.
-                    </p>
-                    
-                    <!-- LINKED INTERNSHIP REPORT PDF -->
-                    <a href="report july 11.pdf" target="_blank" class="text-xs font-bold text-white border-b border-white hover:text-slate-400 hover:border-slate-400 transition-all">
-                        [ View Internship Report (PDF) ]
-                    </a>
-                </div>
-
-                <!-- Workshop -->
-                <div class="p-8 border border-slate-800 bg-[#0f151e] hover:border-slate-600 transition-colors">
-                    <div class="text-xs text-slate-500 mb-2 uppercase tracking-widest">Tattva Science Fest</div>
-                    <h3 class="text-xl font-bold text-white">Exploring Statistics Beyond the Classroom</h3>
-                    <p class="text-sm text-slate-400 mb-4">IISER Mohali | Prof. N. G. Prasad & Dr. Neeraja Sahasrabudhe</p>
-                    <p class="text-sm leading-relaxed mb-6">
-                        Covered experimental design, hypothesis testing, and practical data analysis. Awarded Certificate of Participation; developed practical familiarity with statistical methods used in scientific literature.
-                    </p>
-                    
-                    <!-- LINKED CERTIFICATE PDF -->
-                    <a href="Statistics_Workshop_Certificate.pdf" target="_blank" class="text-xs font-bold text-white border-b border-white hover:text-slate-400 hover:border-slate-400 transition-all">
-                        [ View Certificate (PDF) ]
-                    </a>
-                </div>
-            </div>
-
-            <h3 class="text-lg font-bold text-white mb-4 uppercase tracking-widest">Multidisciplinary Foundation</h3>
-            <p class="max-w-4xl text-sm leading-relaxed border-l-2 border-slate-700 pl-6 text-slate-400">
-                A rigorous approach to mathematics is supported by a comprehensive foundation across the physical and biological sciences. Academic coursework and laboratory experience include specialized study in special relativity and electromagnetism, evolutionary mechanisms and population genetics (including Drosophila crossing experiments), as well as organic reaction mechanisms and coordination chemistry.
-            </p>
-        </section>
-
-        <!-- PAGE 4: PROJECTS -->
-        <section id="projects" class="page-section hidden">
-            <h2 class="text-2xl font-bold text-white mb-12 uppercase tracking-widest border-b border-slate-800 pb-4">Computational Logs</h2>
-            
-            <div class="bg-[#05080c] border border-slate-800 p-8 shadow-2xl relative overflow-hidden max-w-3xl">
-                <!-- Terminal Decor -->
-                <div class="absolute top-0 left-0 w-full h-1 bg-slate-800"></div>
-                <div class="flex space-x-2 mb-6">
-                    <div class="w-3 h-3 rounded-full bg-slate-700"></div>
-                    <div class="w-3 h-3 rounded-full bg-slate-700"></div>
-                    <div class="w-3 h-3 rounded-full bg-slate-700"></div>
-                </div>
-
-                <!-- Terminal Content -->
-                <div class="text-slate-300 text-sm leading-loose">
-                    <p class="mb-2"><span class="text-slate-500">guest@divanshu-portfolio:~/projects$</span> ./status.sh</p>
-                    <p class="mb-4">[ PROJECTS & COMPUTATIONAL LOGS ]</p>
-                    <p class="text-white font-bold animate-pulse mb-2">> Status: COMING SOON</p>
-                    <p class="mb-2">> Currently compiling data, code repositories, and mathematical reports.</p>
-                    <!-- Updated GitHub Link -->
-                    <p class="mb-6">> System Message: Please visit my <a href="https://github.com/divanshusharma999" target="_blank" class="text-white border-b border-white hover:bg-white hover:text-black transition-colors">[ GitHub Profile ]</a> for live commits and current project updates.</p>
-                    <p><span class="text-slate-500">guest@divanshu-portfolio:~/projects$</span> <span class="animate-pulse">_</span></p>
-                </div>
-            </div>
-        </section>
-
-        <!-- PAGE 5: SOCIAL / LEADERSHIP -->
-        <section id="social" class="page-section hidden">
-            <h2 class="text-2xl font-bold text-white mb-12 uppercase tracking-widest border-b border-slate-800 pb-4">Social & Leadership Protocol</h2>
-            
-            <div class="space-y-8 max-w-3xl">
-                <!-- NSS -->
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 border-b border-slate-800 pb-8">
-                    <div class="text-xs text-slate-500 uppercase tracking-widest pt-1">Jan 2026 - Present</div>
-                    <div class="md:col-span-3">
-                        <h3 class="text-lg font-bold text-white mb-1">National Service Scheme (NSS)</h3>
-                        <p class="text-sm text-slate-400 mb-3">Elected Coordinator | IISER Mohali</p>
-                        <p class="text-sm leading-relaxed">Directing and organizing student-led social service initiatives and community engagement programs. Responsible for strategic planning of volunteer activities, focusing on operational execution, team leadership, and sustained community impact.</p>
-                    </div>
-                </div>
-
-                <!-- SSB -->
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 border-b border-slate-800 pb-8">
-                    <div class="text-xs text-slate-500 uppercase tracking-widest pt-1">Sep 2025</div>
-                    <div class="md:col-span-3">
-                        <h3 class="text-lg font-bold text-white mb-1">Services Selection Board (SSB)</h3>
-                        <p class="text-sm text-slate-400 mb-3">Candidate | Selection Centre Central (SCC), Bhopal</p>
-                        <p class="text-sm leading-relaxed">Completed the rigorous, multi-stage SSB assessment process for the Indian Army. Gained intensive, practical exposure to structured leadership evaluation, tactical group tasks, psychological profiling, and strategic decision-making under high-pressure conditions.</p>
-                    </div>
-                </div>
-
-                <!-- BSG -->
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 pb-8">
-                    <div class="text-xs text-slate-500 uppercase tracking-widest pt-1">Completed</div>
-                    <div class="md:col-span-3">
-                        <h3 class="text-lg font-bold text-white mb-1">Bharat Scouts and Guides (BSG)</h3>
-                        <p class="text-sm text-slate-400 mb-3">Nipun Certificate Holder</p>
-                        <p class="text-sm leading-relaxed">Completed the rigorous Nipun training program at the Taradevi, Shimla camp, mastering advanced scouting proficiencies, survival skills, and structured teamwork. Selected for ceremonial protocol duties, serving as the official escort to the Institute Director during the 2026 Republic Day parade.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-    </main>
-
-    <!-- Interactive Logic -->
-    <script>
-        // --- 1. SPA Navigation Logic ---
-        const links = document.querySelectorAll('.nav-link');
-        const sections = document.querySelectorAll('.page-section');
-
-        links.forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = link.getAttribute('href').substring(1);
-
-                // Update active states in navigation
-                links.forEach(l => {
-                    l.classList.remove('active', 'text-white', 'border-white');
-                    l.classList.add('text-slate-400', 'border-transparent');
-                });
-                link.classList.remove('text-slate-400', 'border-transparent');
-                link.classList.add('active', 'text-white', 'border-white');
-
-                // Hide all sections, show target
-                sections.forEach(section => {
-                    section.classList.add('hidden');
-                    section.classList.remove('animate-fade-in');
-                });
-                
-                const activeSection = document.getElementById(targetId);
-                activeSection.classList.remove('hidden');
-                
-                // Trigger CSS animation on display change
-                setTimeout(() => {
-                    activeSection.classList.add('animate-fade-in');
-                }, 10);
-            });
-        });
-
-        // --- 2. Mouse Flare Logic ---
-        const flare = document.getElementById('flare');
-        window.addEventListener('mousemove', (e) => {
-            flare.style.left = e.clientX + 'px';
-            flare.style.top = e.clientY + 'px';
-        });
-
-        // --- 3. Background Knowledge Web (Canvas) ---
-        const canvas = document.getElementById('knowledge-web');
-        const ctx = canvas.getContext('2d');
-        
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
-        
-        const words = ['AI', 'Maths', 'Machine Learning', 'BSG', 'NSS', 'Deep Learning', 'Data Science', 'SQL', 'Algebra', 'Number Theory', 'Relativity', 'Population Genetics'];
-        const nodes = [];
-        
-        // Initialize Nodes
-        for (let i = 0; i < words.length; i++) {
-            nodes.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.3,
-                vy: (Math.random() - 0.5) * 0.3,
-                word: words[i]
-            });
-        }
-
-        // Animation Loop
-        function draw() {
-            ctx.clearRect(0, 0, width, height);
-            
-            // Update positions
-            nodes.forEach(node => {
-                node.x += node.vx;
-                node.y += node.vy;
-                
-                // Bounce off edges
-                if (node.x <= 0 || node.x >= width) node.vx *= -1;
-                if (node.y <= 0 || node.y >= height) node.vy *= -1;
-            });
-            
-            // Draw lines between nearby nodes
-            for (let i = 0; i < nodes.length; i++) {
-                for (let j = i + 1; j < nodes.length; j++) {
-                    const dx = nodes[i].x - nodes[j].x;
-                    const dy = nodes[i].y - nodes[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    
-                    if (dist < 250) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.05 - (dist/250)*0.05})`; // Very faint lines
-                        ctx.lineWidth = 0.5;
-                        ctx.moveTo(nodes[i].x, nodes[i].y);
-                        ctx.lineTo(nodes[j].x, nodes[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            
-            // Draw text
-            ctx.font = '10px "Roboto Mono", monospace';
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)'; // Faint text
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            
-            nodes.forEach(node => {
-                ctx.fillText(node.word, node.x, node.y);
-            });
-            
-            requestAnimationFrame(draw);
-        }
-        
-        draw();
-
-        // Handle Window Resize
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        });
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              darkBg: '#030303', // Deep true black
+              cardBg: '#0a0a0a', // Slightly elevated black for cards
+              accentWhite: '#f3f4f6', // Soft white
+            },
+            fontFamily: {
+              heading: ['Outfit', 'sans-serif'],
+              sans: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      }
     </script>
     
-    <!-- Simple Fade-In Animation -->
+    <!-- Spline 3D Viewer Script -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.72/build/spline-viewer.js"></script>
+
     <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #404040; }
+        
+        /* Fade-in Animation for SPA */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-fade-in {
-            animation: fadeIn 0.4s ease-out forwards;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        /* Active Nav Link Style */
+        .nav-item.active {
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
         }
     </style>
-</body>
+  </head>
+  
+  <body class="bg-darkBg text-gray-200 font-sans antialiased overflow-x-hidden selection:bg-white selection:text-black min-h-screen flex flex-col relative">
+
+    <!-- Soft White Background Glow -->
+    <div class="fixed top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-white/5 blur-[150px] pointer-events-none z-0 rounded-full"></div>
+
+    <!-- Navigation -->
+    <nav class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center w-full relative z-50">
+      <a href="#home" class="nav-link font-heading font-extrabold text-2xl tracking-widest text-white">
+        DIVANSHU<span class="text-gray-500">.</span>
+      </a>
+      <div class="hidden lg:flex items-center space-x-8 text-sm font-medium text-gray-400" id="nav-menu">
+        <a href="#home" class="nav-link nav-item active hover:text-white transition">Home</a>
+        <a href="#academics" class="nav-link nav-item hover:text-white transition">Academics</a>
+        <a href="#research" class="nav-link nav-item hover:text-white transition">Research</a>
+        <a href="#projects" class="nav-link nav-item hover:text-white transition">Projects</a>
+        <a href="#leadership" class="nav-link nav-item hover:text-white transition">Leadership</a>
+        <a href="#contact" class="nav-link nav-item hover:text-white transition">Contact</a>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto w-full flex-1 relative z-20">
+        
+        <!-- PAGE 1: HOME (HERO) -->
+        <section id="home" class="page-section px-6 min-h-[85vh] flex items-center relative animate-fade-in">
+          
+          <!-- Large, Borderless, Background Spline Robot -->
+          <div class="absolute right-0 top-1/2 -translate-y-1/2 w-full lg:w-[60%] h-[600px] lg:h-[800px] z-0 opacity-80 pointer-events-auto">
+            <spline-viewer 
+              url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" 
+              loading-anim-type="spinner"
+              class="w-full h-full">
+            </spline-viewer>
+          </div>
+
+          <!-- Text Content -->
+          <div class="relative z-10 space-y-6 max-w-2xl">
+            <h1 class="font-heading text-5xl sm:text-6xl font-extrabold tracking-tight leading-tight text-white">
+              A student of Mathematics, Artificial Intelligence, and Data Science.
+            </h1>
+            
+            <p class="text-gray-400 text-lg leading-relaxed">
+              I am pursuing a Bachelor of Science and Master of Science dual degree with pre-majors in Mathematics and Environmental Science at the Indian Institute of Science Education and Research, Mohali. At the same time, I am pursuing a Bachelor of Science Honors degree in Data Science and Artificial Intelligence from the Indian Institute of Technology, Guwahati. 
+            </p>
+            <p class="text-gray-400 text-lg leading-relaxed">
+              I have a deep interest in mathematics, and I am willing to create Artificial General Intelligence technologies and work on Large Language Model training.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-6">
+              <a href="Divanshu_Updated_Resume.pdf" download="Divanshu_Updated_Resume.pdf" class="px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                Download Resume
+              </a>
+              <a href="#academics" class="nav-link px-6 py-3 rounded-full bg-transparent border border-gray-600 text-gray-300 font-semibold hover:border-white hover:text-white transition">
+                View Academics
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: ACADEMICS -->
+        <section id="academics" class="page-section hidden px-6 py-12">
+            <h2 class="font-heading text-4xl font-extrabold text-white mb-12">Academic Background</h2>
+            
+            <div class="relative border-l border-gray-800 ml-4 space-y-12 pb-4">
+                
+                <!-- IISER -->
+                <div class="relative pl-8">
+                    <div class="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]"></div>
+                    <h3 class="font-heading text-2xl font-bold text-white">Indian Institute of Science Education and Research, Mohali</h3>
+                    <p class="text-sm text-gray-400 mt-1 mb-3 font-semibold tracking-wide uppercase">Bachelor of Science and Master of Science Dual Degree</p>
+                    <p class="text-gray-400 leading-relaxed max-w-2xl">
+                        Pre-Majors: Mathematics and Environmental Science. Building a strong foundation in linear algebra, multivariable calculus, probability, and statistics.
+                    </p>
+                </div>
+                
+                <!-- IIT G -->
+                <div class="relative pl-8">
+                    <div class="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-gray-400"></div>
+                    <h3 class="font-heading text-2xl font-bold text-white">Indian Institute of Technology, Guwahati</h3>
+                    <p class="text-sm text-gray-400 mt-1 mb-3 font-semibold tracking-wide uppercase">Bachelor of Science Honors</p>
+                    <p class="text-gray-400 leading-relaxed max-w-2xl">
+                        Major: Data Science and Artificial Intelligence. Learning how to apply quantitative theories to machine learning algorithms and computational models.
+                    </p>
+                </div>
+
+                <!-- Schooling -->
+                <div class="relative pl-8">
+                    <div class="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-gray-600"></div>
+                    <h3 class="font-heading text-2xl font-bold text-white">DAV Centenary Public School, Sirsa</h3>
+                    <p class="text-sm text-gray-400 mt-1 mb-3 font-semibold tracking-wide uppercase">Completed Schooling in 2024</p>
+                    <p class="text-gray-400 leading-relaxed max-w-2xl">
+                        Non-Medical Background (Physics, Chemistry, Mathematics). Developed an early analytical foundation and strong interest in pure sciences and problem-solving.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: RESEARCH & FOUNDATIONS -->
+        <section id="research" class="page-section hidden px-6 py-12">
+            <h2 class="font-heading text-4xl font-extrabold text-white mb-12">Research and Foundations</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- Internship -->
+                <div class="p-8 rounded-2xl border border-gray-800 bg-cardBg hover:border-gray-400 transition-colors group">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-900 text-gray-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-gray-800">
+                        May 2026 – July 26, 2026
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-white mb-2">Summer Research Intern</h3>
+                    <p class="text-sm text-gray-400 mb-4 font-medium">Indian Institute of Science Education and Research, Mohali | Advised by Prof. Sudesh Kaur Khanduja</p>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                        Independent research and guided study in Number Theory, focusing on mathematical problem-solving, proof techniques, and theoretical analysis.
+                    </p>
+                    <a href="report july 11.pdf" target="_blank" class="text-sm font-semibold text-white border-b border-white pb-1 hover:text-gray-300 transition-all">
+                        View Internship Report (PDF) &rarr;
+                    </a>
+                </div>
+
+                <!-- Workshop -->
+                <div class="p-8 rounded-2xl border border-gray-800 bg-cardBg hover:border-gray-400 transition-colors group">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-900 text-gray-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-gray-800">
+                        Tattva Science Fest
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-white mb-2">Statistics Beyond the Classroom</h3>
+                    <p class="text-sm text-gray-400 mb-4 font-medium">Indian Institute of Science Education and Research, Mohali | Prof. N. G. Prasad and Dr. Neeraja Sahasrabudhe</p>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                        Learned about experimental design, hypothesis testing, and practical data analysis. Awarded a Certificate of Participation for understanding how statistical methods are used in real research.
+                    </p>
+                    <a href="Statistics_Workshop_Certificate.pdf" target="_blank" class="text-sm font-semibold text-white border-b border-white pb-1 hover:text-gray-300 transition-all">
+                        View Certificate (PDF) &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div class="p-8 rounded-2xl border border-gray-800 bg-cardBg max-w-4xl">
+                <h3 class="font-heading text-2xl font-bold text-white mb-4">Multidisciplinary Foundation</h3>
+                <p class="text-gray-400 leading-relaxed">
+                    Along with mathematics, I have a broad foundation in science. My coursework and lab experience cover basic physics (such as electromagnetism and relativity), biology (including genetics and fruit fly experiments), and organic chemistry. This broad learning helps me understand the physical world while solving complex mathematical problems.
+                </p>
+            </div>
+        </section>
+
+        <!-- PAGE 4: PROJECTS & SKILLS -->
+        <section id="projects" class="page-section hidden px-6 py-12">
+            <h2 class="font-heading text-4xl font-extrabold text-white mb-12">Projects and Skills</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- C++ Projects Card -->
+                <div class="p-8 rounded-2xl border border-gray-800 bg-cardBg hover:border-gray-400 transition-colors">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-900 text-gray-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-gray-800">
+                        Active Development
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-white mb-2">C++ Mini and Micro Projects</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                        A collection of independent mini and micro projects developed using the C++ programming language to establish a firm grasp on logic building, algorithms, and application structuring.
+                    </p>
+                    <a href="https://github.com/divanshusharma999" target="_blank" class="text-sm font-semibold text-white border-b border-white pb-1 hover:text-gray-300 transition-all">
+                        View Code on GitHub &rarr;
+                    </a>
+                </div>
+
+                <!-- Upcoming Tech Projects Card -->
+                <div class="p-8 rounded-2xl border border-gray-800 bg-cardBg hover:border-gray-400 transition-colors">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gray-900 text-gray-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-gray-800">
+                        In Progress
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-white mb-2">Upcoming Technical Projects</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                        Future projects on Python, C programming, R language, and Data Structures and Algorithms are currently in development. These will heavily focus on the mathematical structures required for Large Language Model training, Artificial General Intelligence research, and Data Science applications.
+                    </p>
+                    <span class="text-sm font-semibold text-gray-500">
+                        Status: Coming Soon
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Tech Stack Skills Card -->
+            <div class="p-8 rounded-2xl border border-gray-800 bg-cardBg max-w-4xl">
+                <h3 class="font-heading text-2xl font-bold text-white mb-6">Core Academic and Technical Skills</h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-5 py-2.5 rounded-full bg-gray-900 text-gray-200 text-sm border border-gray-700">C++ Programming</span>
+                    <span class="px-5 py-2.5 rounded-full bg-gray-900 text-gray-200 text-sm border border-gray-700">Python</span>
+                    <span class="px-5 py-2.5 rounded-full bg-gray-900 text-gray-200 text-sm border border-gray-700">C Programming</span>
+                    <span class="px-5 py-2.5 rounded-full bg-gray-900 text-gray-200 text-sm border border-gray-700">R Language</span>
+                    <span class="px-5 py-2.5 rounded-full bg-gray-900 text-gray-200 text-sm border border-gray-700">Data Structures and Algorithms</span>
+                    <span class="px-5 py-2.5 rounded-full bg-gray-900 text-gray-200 text-sm border border-gray-700">Microsoft Excel</span>
+                    <span class="px-5 py-2.5 rounded-full bg-gray-900 text-gray-200 text-sm border border-gray-700">Advanced Mathematics</span>
+                    <span class="px-5 py-2.5 rounded-full bg-gray-900 text-gray-200 text-sm border border-gray-700">Number Theory</span>
+                    <span class="px-5 py-2.5 rounded-full bg-gray-900 text-gray-200 text-sm border border-gray-700">Large Language Models</span>
+                    <span class="px-5 py-2.5 rounded-full bg-gray-900 text-gray-200 text-sm border border-gray-700">Artificial General Intelligence</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: SOCIAL / LEADERSHIP -->
+        <section id="leadership" class="page-section hidden px-6 py-12">
+            <h2 class="font-heading text-4xl font-extrabold text-white mb-12">Social and Leadership Experience</h2>
+            
+            <div class="space-y-6 max-w-4xl">
+                <!-- NSS -->
+                <div class="p-8 rounded-2xl border border-gray-800 bg-cardBg flex flex-col md:flex-row gap-8 items-start">
+                    <div class="w-full md:w-48 shrink-0 text-xs text-white font-semibold uppercase tracking-widest pt-1 border-b border-gray-700 md:border-b-0 pb-2 md:pb-0">
+                        Jan 2026 - Present
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-1">National Service Scheme</h3>
+                        <p class="text-sm text-gray-400 mb-4 font-medium">Elected Coordinator | Indian Institute of Science Education and Research, Mohali</p>
+                        <p class="text-gray-400 leading-relaxed">Directing and organizing student-led social service programs and community engagement activities. I also served as the coordinator for the blood donation camp at the institute, successfully managing volunteer teamwork to make a positive impact on the community.</p>
+                    </div>
+                </div>
+
+                <!-- SSB -->
+                <div class="p-8 rounded-2xl border border-gray-800 bg-cardBg flex flex-col md:flex-row gap-8 items-start">
+                    <div class="w-full md:w-48 shrink-0 text-xs text-white font-semibold uppercase tracking-widest pt-1 border-b border-gray-700 md:border-b-0 pb-2 md:pb-0">
+                        Sep 2025
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-1">Services Selection Board</h3>
+                        <p class="text-sm text-gray-400 mb-4 font-medium">Candidate | Selection Centre Central, Bhopal</p>
+                        <p class="text-gray-400 leading-relaxed">Participated in the Services Selection Board assessment process for the Indian Army. Gained exposure to leadership evaluation, group tasks, psychological testing, communication, and decision-making under pressure.</p>
+                    </div>
+                </div>
+
+                <!-- BSG -->
+                <div class="p-8 rounded-2xl border border-gray-800 bg-cardBg flex flex-col md:flex-row gap-8 items-start">
+                    <div class="w-full md:w-48 shrink-0 text-xs text-gray-500 font-semibold uppercase tracking-widest pt-1 border-b border-gray-700 md:border-b-0 pb-2 md:pb-0">
+                        Completed
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-1">Bharat Scouts and Guides</h3>
+                        <p class="text-sm text-gray-400 mb-4 font-medium">Nipun Certificate Holder</p>
+                        <p class="text-gray-400 leading-relaxed">Completed the Nipun training program at the Taradevi, Shimla camp, learning advanced scouting skills, survival techniques, and teamwork. Selected for ceremonial duties, serving as the official escort to the Institute Director during the 2026 Republic Day parade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 6: CONTACT -->
+        <section id="contact" class="page-section hidden px-6 py-12">
+            <h2 class="font-heading text-4xl font-extrabold text-white mb-12">Contact Directory</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+                
+                <!-- Email IITG -->
+                <a href="mailto:divanshu0057@op.iitg.ac.in" class="p-8 rounded-2xl border border-gray-800 bg-cardBg hover:border-white transition-colors flex flex-col justify-center">
+                    <h3 class="text-xs text-gray-500 font-semibold uppercase tracking-widest mb-2">University Email</h3>
+                    <p class="font-heading text-lg font-bold text-white">divanshu0057@op.iitg.ac.in</p>
+                </a>
+
+                <!-- Email IISER -->
+                <a href="mailto:ms25237@iisermohali.ac.in" class="p-8 rounded-2xl border border-gray-800 bg-cardBg hover:border-white transition-colors flex flex-col justify-center">
+                    <h3 class="text-xs text-gray-500 font-semibold uppercase tracking-widest mb-2">Institute Email</h3>
+                    <p class="font-heading text-lg font-bold text-white">ms25237@iisermohali.ac.in</p>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/divanshusharmaiiser" target="_blank" class="p-8 rounded-2xl border border-gray-800 bg-cardBg hover:border-white transition-colors flex flex-col justify-center">
+                    <h3 class="text-xs text-gray-500 font-semibold uppercase tracking-widest mb-2">LinkedIn Profile</h3>
+                    <p class="font-heading text-lg font-bold text-white">/in/divanshusharmaiiser</p>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/divanshusharma999" target="_blank" class="p-8 rounded-2xl border border-gray-800 bg-cardBg hover:border-white transition-colors flex flex-col justify-center">
+                    <h3 class="text-xs text-gray-500 font-semibold uppercase tracking-widest mb-2">GitHub Profile</h3>
+                    <p class="font-heading text-lg font-bold text-white">/divanshusharma999</p>
+                </a>
+
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Interactive SPA Logic -->
+    <script>
+        const links = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.page-section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        links.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const targetHref = link.getAttribute('href');
+                
+                // Only process internal section links starting with #
+                if(targetHref.startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = targetHref.substring(1);
+
+                    // Update active states in navigation (only for top nav links)
+                    if(link.classList.contains('nav-item')) {
+                        navItems.forEach(l => l.classList.remove('active', 'text-white'));
+                        link.classList.add('active', 'text-white');
+                    } else {
+                        // If it was a button click, update the corresponding nav item
+                        navItems.forEach(l => l.classList.remove('active', 'text-white'));
+                        const matchingNav = document.querySelector(`.nav-item[href="${targetHref}"]`);
+                        if(matchingNav) matchingNav.classList.add('active', 'text-white');
+                    }
+
+                    // Hide all sections, show target
+                    sections.forEach(section => {
+                        section.classList.add('hidden');
+                        section.classList.remove('animate-fade-in');
+                    });
+                    
+                    const activeSection = document.getElementById(targetId);
+                    if(activeSection) {
+                        activeSection.classList.remove('hidden');
+                        // Trigger CSS animation on display change
+                        setTimeout(() => {
+                            activeSection.classList.add('animate-fade-in');
+                        }, 10);
+                    }
+                }
+            });
+        });
+    </script>
+  </body>
 </html>
