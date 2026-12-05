@@ -1,0 +1,104 @@
+import express from 'express';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = '0.0.0.0';
+
+const BLOCKED_PATHS = new Set([
+  '/server.js',
+  '/package.json',
+  '/package-lock.json',
+  '/bun.lock',
+  '/metadata.json',
+]);
+
+function getBaseUrl(req) {
+  if (process.env.APP_URL) {
+    return process.env.APP_URL.replace(/\/+$/, '');
+  }
+  const protoHeader = req.headers['x-forwarded-proto'];
+  const proto = typeof protoHeader === 'string' ? protoHeader.split(',')[0].trim() : req.protocol || 'https';
+  const host = req.headers['x-forwarded-host'] || req.headers.host || `localhost:${PORT}`;
+  return `${proto}://${host}`;
+}
+
+app.use((req, res, next) => {
+  const normalized = path.posix.normalize(req.path);
+  if (BLOCKED_PATHS.has(normalized) || normalized.startsWith('/node_modules')) {
+    return res.status(404).send('Not Found');
+  }
+  next();
+});
+
+app.get('/robots.txt', (req, res) => {
+  const baseUrl = getBaseUrl(req);
+  res.type('text/plain').send(`User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  const baseUrl = getBaseUrl(req);
+  const lastmod = new Date().toISOString().split('T')[0];
+  const urls = [
+    { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'weekly' },
+    { loc: `${baseUrl}/resume.pdf`, priority: '0.8', changefreq: 'monthly' },
+    {
+      loc: `${baseUrl}/assets/aistudio/Coastal_Groundwater_Dynamics_Research_Paper_311d3b98.pdf`,
+      priority: '0.9',
+      changefreq: 'monthly',
+    },
+    {
+      loc: `${baseUrl}/assets/aistudio/Final_Report_DIvanshu__1__dce1f907.pdf`,
+      priority: '0.8',
+      changefreq: 'monthly',
+    },
+  ];
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map(
+    (u) => `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+  res.type('application/xml').send(xml);
+});
+
+app.get(['/', '/index.html'], async (req, res, next) => {
+  try {
+    const baseUrl = getBaseUrl(req);
+    let html = await fs.readFile(path.join(__dirname, 'index.html'), 'utf-8');
+    html = html
+      .replace(
+        '<link rel="canonical" id="canonical-link" href="/" />',
+        `<link rel="canonical" id="canonical-link" href="${baseUrl}/" />`
+      )
+      .replace(
+        '<meta property="og:url" id="og-url" content="/" />',
+        `<meta property="og:url" id="og-url" content="${baseUrl}/" />`
+      );
+    res.type('text/html').send(html);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Serve public/ assets (including /assets/aistudio/*) and root static files
+app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'ignore' }));
+app.use(express.static(__dirname, { dotfiles: 'ignore' }));
+
+app.listen(PORT, HOST, () => {
+  console.log(`Server running at http://${HOST}:${PORT}`);
+});
