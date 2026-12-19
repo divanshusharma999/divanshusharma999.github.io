@@ -41,6 +41,15 @@ app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(`User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
 });
 
+const PAGE_ROUTES = [
+  { slug: '', route: ['/', '/index.html'], file: 'index.html' },
+  { slug: 'academics', route: ['/academics/', '/academics/index.html'], file: 'academics/index.html' },
+  { slug: 'research', route: ['/research/', '/research/index.html'], file: 'research/index.html' },
+  { slug: 'projects', route: ['/projects/', '/projects/index.html'], file: 'projects/index.html' },
+  { slug: 'leadership', route: ['/leadership/', '/leadership/index.html'], file: 'leadership/index.html' },
+  { slug: 'contact', route: ['/contact/', '/contact/index.html'], file: 'contact/index.html' },
+];
+
 app.get('/sitemap.xml', (req, res) => {
   const baseUrl = getBaseUrl(req);
   const lastmod = new Date().toISOString().split('T')[0];
@@ -54,15 +63,20 @@ app.get('/sitemap.xml', (req, res) => {
         title: 'Divanshu Sharma (MS25237) – IISER Mohali & IIT Guwahati',
       },
     },
-    { loc: `${baseUrl}/resume.pdf`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${baseUrl}/academics/`, priority: '0.9', changefreq: 'monthly' },
+    { loc: `${baseUrl}/research/`, priority: '0.9', changefreq: 'monthly' },
+    { loc: `${baseUrl}/projects/`, priority: '0.9', changefreq: 'monthly' },
+    { loc: `${baseUrl}/leadership/`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${baseUrl}/contact/`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${baseUrl}/resume.pdf`, priority: '0.7', changefreq: 'monthly' },
     {
       loc: `${baseUrl}/assets/aistudio/Coastal_Groundwater_Dynamics_Research_Paper_311d3b98.pdf`,
-      priority: '0.9',
+      priority: '0.8',
       changefreq: 'monthly',
     },
     {
       loc: `${baseUrl}/assets/aistudio/Final_Report_DIvanshu__1__dce1f907.pdf`,
-      priority: '0.8',
+      priority: '0.7',
       changefreq: 'monthly',
     },
   ];
@@ -93,16 +107,21 @@ ${urls
   res.type('application/xml').send(xml);
 });
 
-app.get(['/', '/index.html'], async (req, res, next) => {
-  try {
-    const baseUrl = getBaseUrl(req);
-    let html = await fs.readFile(path.join(__dirname, 'index.html'), 'utf-8');
-    html = html.replaceAll('https://divanshusharma999.github.io', baseUrl);
-    res.type('text/html').send(html);
-  } catch (err) {
-    next(err);
-  }
-});
+for (const page of PAGE_ROUTES) {
+  app.get(page.route, async (req, res, next) => {
+    try {
+      if (page.slug && req.path === `/${page.slug}`) {
+        return res.redirect(301, `/${page.slug}/`);
+      }
+      const baseUrl = getBaseUrl(req);
+      let html = await fs.readFile(path.join(__dirname, page.file), 'utf-8');
+      html = html.replaceAll('https://divanshusharma999.github.io', baseUrl);
+      res.type('text/html').send(html);
+    } catch (err) {
+      next(err);
+    }
+  });
+}
 
 // Serve public/ assets (including /assets/aistudio/*) and root static files
 app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'ignore' }));
