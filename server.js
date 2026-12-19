@@ -45,7 +45,15 @@ app.get('/sitemap.xml', (req, res) => {
   const baseUrl = getBaseUrl(req);
   const lastmod = new Date().toISOString().split('T')[0];
   const urls = [
-    { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'weekly' },
+    {
+      loc: `${baseUrl}/`,
+      priority: '1.0',
+      changefreq: 'weekly',
+      image: {
+        loc: `${baseUrl}/divanshu-sharma.jpg`,
+        title: 'Divanshu Sharma (MS25237) – IISER Mohali & IIT Guwahati',
+      },
+    },
     { loc: `${baseUrl}/resume.pdf`, priority: '0.8', changefreq: 'monthly' },
     {
       loc: `${baseUrl}/assets/aistudio/Coastal_Groundwater_Dynamics_Research_Paper_311d3b98.pdf`,
@@ -60,14 +68,23 @@ app.get('/sitemap.xml', (req, res) => {
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls
   .map(
     (u) => `  <url>
     <loc>${u.loc}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
+    <priority>${u.priority}</priority>${
+      u.image
+        ? `
+    <image:image>
+      <image:loc>${u.image.loc}</image:loc>
+      <image:title>${u.image.title}</image:title>
+    </image:image>`
+        : ''
+    }
   </url>`
   )
   .join('\n')}
@@ -80,15 +97,7 @@ app.get(['/', '/index.html'], async (req, res, next) => {
   try {
     const baseUrl = getBaseUrl(req);
     let html = await fs.readFile(path.join(__dirname, 'index.html'), 'utf-8');
-    html = html
-      .replace(
-        '<link rel="canonical" id="canonical-link" href="/" />',
-        `<link rel="canonical" id="canonical-link" href="${baseUrl}/" />`
-      )
-      .replace(
-        '<meta property="og:url" id="og-url" content="/" />',
-        `<meta property="og:url" id="og-url" content="${baseUrl}/" />`
-      );
+    html = html.replaceAll('https://divanshusharma999.github.io', baseUrl);
     res.type('text/html').send(html);
   } catch (err) {
     next(err);
